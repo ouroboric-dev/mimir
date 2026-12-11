@@ -27,6 +27,16 @@ factories or into model training data. When a suite is retired, it is published 
 `scripts/check-task.sh <task-dir>` checks the brief hash, the `task.toml` keys, the weights and, when
 there is a sample suite, its manifest. `bash scripts/check-task.test.sh` tests the check.
 
+## Mímir's well
+
+In the myth, wisdom is hidden in Mímir's well. Here, `mimir` is the benchmarks the factory is measured against.
+It is one of the three wells of the [Ouroboric standards](https://github.com/ouroboric-dev/ouroboric/blob/main/standards/README.md).
+
+- `mimir` is never a node of any tree. The `ouroboric` repo pins it as a submodule that its `umbrella.yaml` does
+  not list, so the factory can never change the benchmark it is measured by.
+- The pin records which benchmark version each release was measured on.
+- The hidden suites stay outside the tree, in a private repo that the operator's config points to.
+
 ## Contributing
 
 Run `uvx pre-commit install` once after cloning, so `gitleaks` checks each commit for secrets.
