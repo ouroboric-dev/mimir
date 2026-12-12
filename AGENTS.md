@@ -10,3 +10,9 @@ Public benchmark tasks for Yggdrasil. The company invariants apply:
 - A `sample-suite/` is public and is not a hidden suite. Its `reference/` solution only tests the suite; never
   use it to build a task. Run `scripts/check-task.sh <task-dir>` after any change to a task folder.
 - Check a brief's SHA-256 against the table in `README.md` before running a task.
+
+## Standards
+
+This repo obeys these standards, merged from the top down. A lower one may add or tighten, never loosen.
+
+1. [Ouroboric](https://github.com/ouroboric-dev/ouroboric/blob/main/standards/README.md)
