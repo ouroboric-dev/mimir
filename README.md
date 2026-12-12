@@ -32,8 +32,8 @@ there is a sample suite, its manifest. `bash scripts/check-task.test.sh` tests t
 In the myth, wisdom is hidden in Mímir's well. Here, `mimir` is the benchmarks the factory is measured against.
 It is one of the three wells of the [Ouroboric standards](https://github.com/ouroboric-dev/ouroboric/blob/main/standards/README.md).
 
-- `mimir` is never a node of any tree. The `ouroboric` repo pins it as a submodule that its `umbrella.yaml` does
-  not list, so the factory can never change the benchmark it is measured by.
+- `mimir` is never a node of any tree. The `ouroboric` repo will pin it as a submodule (tree design step 5) that
+  its `umbrella.yaml` does not list, so the factory can never change the benchmark it is measured by.
 - The pin records which benchmark version each release was measured on.
 - The hidden suites stay outside the tree, in a private repo that the operator's config points to.
 
