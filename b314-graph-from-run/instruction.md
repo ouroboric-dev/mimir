@@ -79,8 +79,9 @@ The page reads other fields of `run.json` as today. These are the fields of the 
 | `graph_pack_sha256` | compared with the hash of `graph_dir` (§2.3) | new |
 | `process_sha256` | when not empty, the run is of a library graph: it picks how `graph_dir` is hashed (§2.3) | new |
 
-This request does not pin `graph_sha256`. The page may still compare it, or may not; no test depends on it. The page
-does not read `config_path`, nor the file it names, nor any config named in the run.
+Tests always write a `graph_sha256` that is the SHA-256 of the pack's graph file as the run read it, as `ygg run`
+records it. The page may still compare `graph_sha256`, or may not; for such runs §2.4 gives the same answer either
+way. The page does not read `config_path`, nor the file it names, nor any config named in the run.
 
 ### 2.3 The pack's hash
 
@@ -106,6 +107,9 @@ Which files count:
   is `<run>/process`.
 - In every case, the hash cannot be taken for a folder that holds a symbolic link anywhere, a file that is not a
   regular file, more than 5000 files, or more than 64 MiB.
+- To tell the first two cases apart, Odin runs `git` (see §6 for `git` on PATH). When git cannot run, the hash of a
+  graph-pack run's folder cannot be taken, so the pack is `changed` (§2.4). A library run's folder is hashed without
+  git.
 
 ### 2.4 `pack.state`
 
@@ -140,8 +144,9 @@ else. When that folder changed since the run, the page serves what the folder ho
 
 ### 2.6 What the page serves
 
-The routes stay as today. Each is under `/g/<key>/`. A route under `api/` answers JSON once a request passes the
-guards below. Then the route's own errors are JSON too: `{"error": "<text>"}`. The bodies and content types of the
+The routes stay as today. Each is under `/g/<key>/`. Once a request passes the guards below, every route under `api/`
+answers JSON, its own errors included: `{"error": "<text>"}`. The one exception is a `200` of `api/prompt`: it
+answers the prompt's text, with `Content-Type: text/plain; charset=utf-8`. The bodies and content types of the
 guards' `403`, `404` and `405` are not pinned.
 
 | Route | With a config | With no config |
