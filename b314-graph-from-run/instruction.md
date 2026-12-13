@@ -17,9 +17,9 @@ Words used below:
 
 1. **Watching a run needs a config.** `ygg graph` reads the config before it serves anything. When the current
    folder has no `factory.yaml` and no `--config` is given, the command is refused with the standard error
-   `ygg: open factory.yaml: no such file or directory`. A config that is there but incomplete (for example with no
-   budget caps) is refused too. Yet the routes of a run never use the config: the map of a run comes from
-   `graph_dir` in the run's `run.json`. So a person must find or write a `factory.yaml` only to watch a run.
+   `ygg: open factory.yaml: no such file or directory`. Yet the routes of a run never use the config: the map of a
+   run comes from `graph_dir` in the run's `run.json`. So a person must find or write a complete, valid
+   `factory.yaml` only to watch a run.
 2. **The pack check misses most of the pack.** In the answer of `api/run`, `pack.state` says whether the run's pack is
    still the one the run pinned. Today it compares only the version in the pack's `pack.yaml` with `graph_version`,
    and the SHA-256 of the graph file with `graph_sha256`. It never reads `graph_pack_sha256`, the hash of every file
@@ -34,16 +34,20 @@ Words used below:
 ygg graph [--config FILE] [--port N] [--project DIR] [--run ID] [NAME|DIR]
 ```
 
+This block is notation for the flags, not the command's usage text.
+
 The flags, their defaults and the one optional argument stay as they are. Only the config becomes optional:
 
 - **No config.** When the command line has no `--config` flag and the current folder has nothing called
   `factory.yaml`, the command runs with no config. It serves the runs of `--project` (default `.`) with the same
   routes and answers as with a config. Only the store is empty (§2.6).
 - **`--config` given.** When the command line has `--config FILE`, the command reads and parses FILE as today. A FILE
-  that is missing or that does not parse is refused as today, and standard error starts with `ygg:`. This holds
-  also when FILE is `factory.yaml`.
+  that is missing, does not parse, or is not a valid config (for example it has no budget caps) is refused as today,
+  and standard error starts with `ygg:`. This holds also when FILE is `factory.yaml`.
 - **`factory.yaml` there.** With no `--config` flag and something called `factory.yaml` in the current folder, the
-  command reads it as today. If it cannot be read or does not parse, the command is refused as today.
+  command reads it as today. Anything of that name counts as there: a file, a folder, or a symbolic link, even one
+  that leads nowhere. If it cannot be read, does not parse, or is not a valid config, the command is refused as
+  today.
 - **No config and an argument.** A pack named by name or by folder still needs a config. With no config, the command
   is refused, and standard error starts with `ygg:`.
 - **No config, no argument and no runs.** With no config and no argument, the project must have a folder
@@ -63,7 +67,9 @@ These stay as today, with or without a config:
 - The page reads and never writes. It writes nothing in the project, the run folders, the pack folders or the config,
   and nothing in their git files.
 
-### 2.2 What the page reads from `run.json`
+### 2.2 The pack fields of `run.json`
+
+The page reads other fields of `run.json` as today. These are the fields of the run's pack:
 
 | Field | What the page does with it | |
 | --- | --- | --- |
@@ -73,9 +79,8 @@ These stay as today, with or without a config:
 | `graph_pack_sha256` | compared with the hash of `graph_dir` (§2.3) | new |
 | `process_sha256` | when not empty, the run is of a library graph: it picks how `graph_dir` is hashed (§2.3) | new |
 
-`graph_sha256` no longer decides `pack.state`. A `run.json` with a wrong or empty `graph_sha256`, whose version and
-pack hash match, gives `same`. The page does not read `config_path`, nor the file it names, nor any config named in
-the run.
+This request does not pin `graph_sha256`. The page may still compare it, or may not; no test depends on it. The page
+does not read `config_path`, nor the file it names, nor any config named in the run.
 
 ### 2.3 The pack's hash
 
@@ -96,8 +101,9 @@ Which files count:
   is executable when its git mode is `100755`. While a tracked file under the folder differs from `HEAD`, or when
   none of its files is committed, the hash cannot be taken.
 - **A run of a library graph** (`process_sha256` is not empty): `graph_dir` is the run's own copy of its pack, the
-  folder `process` in the run folder. It is hashed by its files on disk, as a folder outside any git work tree, even
-  when the project is a git work tree.
+  folder `process` in the run folder. The page hashes `graph_dir` by its files on disk, as a folder outside any git
+  work tree, even when it is in a git work tree. It goes by the field alone: it does not also check that `graph_dir`
+  is `<run>/process`.
 - In every case, the hash cannot be taken for a folder that holds a symbolic link anywhere, a file that is not a
   regular file, more than 5000 files, or more than 64 MiB.
 
@@ -116,8 +122,8 @@ Which files count:
 - In `changed`, `pack.error` holds what changed. When the version differs, it holds the words of today:
   `the pack's version is V; the run pinned W`, with V the pack's version and W `graph_version`. When the hash
   differs or cannot be taken, it holds the text `graph_pack_sha256`. When both, it holds both.
-- Each answer of `api/run` checks the folder as it is at that request. A change to any file of the pack shows in the
-  next answer.
+- Each answer of `api/run` checks the folder as it is at that request. A change to any file that counts (§2.3) shows
+  in the next answer. A new untracked file in a pack held by git does not count, and changes nothing.
 
 ### 2.5 When the pack folder changed since the run
 
@@ -134,8 +140,9 @@ else. When that folder changed since the run, the page serves what the folder ho
 
 ### 2.6 What the page serves
 
-The routes stay as today. Each is under `/g/<key>/`. A route under `api/` answers JSON. An error is
-`{"error": "<text>"}`.
+The routes stay as today. Each is under `/g/<key>/`. A route under `api/` answers JSON once a request passes the
+guards below. Then the route's own errors are JSON too: `{"error": "<text>"}`. The bodies and content types of the
+guards' `403`, `404` and `405` are not pinned.
 
 | Route | With a config | With no config |
 | --- | --- | --- |
@@ -149,8 +156,7 @@ The routes stay as today. Each is under `/g/<key>/`. A route under `api/` answer
 | `api/run?id=<run id>` | `ygg.run-view/v1` of the run | the same |
 | `api/view?run=<run id>` | `ygg.graph-view/v1` of `graph_dir` | the same |
 
-With no config, `about` in `api/store` is as today. The answer is the one a config with no `graphs`, `roles` and
-`realms` sections gives today.
+With no config, `about` in `api/store` is as today.
 
 The answers of the run routes stay as today, with or without a config:
 
@@ -166,17 +172,18 @@ The answers of the run routes stay as today, with or without a config:
 | `api/view?run=` of a run whose pack the contract refuses | `200`, a map with no node, the refusal in its verdict |
 | `api/run` and `api/view?run=` of a run whose pack changed | `200` (§2.5) |
 
-The guards stay as today, on every route:
+The guards stay as today, on every route, in this order:
 
-- A request whose `Host` is not `127.0.0.1:<port>` or `localhost:<port>` gets `403`.
-- A wrong key, or a path the page does not know, gets `404`.
-- A method other than `GET` gets `405`, with the header `Allow: GET`.
-- Every answer has the headers `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
-  `Cache-Control: no-store` and `Cross-Origin-Resource-Policy: same-origin`.
+1. A request whose `Host` is not `127.0.0.1:<port>` or `localhost:<port>` gets `403`.
+2. Then a wrong key, or a path the page does not know, gets `404`. So a `POST` to an unknown path gets `404`.
+3. Then a method other than `GET` gets `405`, with the header `Allow: GET`.
+
+Every answer, a guard's included, has the headers `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
+`Cache-Control: no-store` and `Cross-Origin-Resource-Policy: same-origin`.
 
 ## 3. What must not change
 
-- With a config that reads and parses, every route answers as today. The one difference is `pack.state` and
+- With a valid config, every route answers as today. The one difference is `pack.state` and
   `pack.error` in `api/run`, by §2.4.
 - Every answer still validates against its contract: `ygg.graph-store/v1`, `ygg.graph-view/v1`, `ygg.run-list/v1` and
   `ygg.run-view/v1`, as defined by the version of `github.com/ouroboric-dev/gungnir` that Odin's `go.mod` requires
@@ -188,11 +195,12 @@ The guards stay as today, on every route:
 ## 4. Limits of the change
 
 - **No new module dependency.** The `require` lines of Odin's `go.mod` stay as they are: no module added and no
-  version changed. Grading builds `ygg` with Go 1.26.12 and no network, with `GOPROXY=off` and a module cache filled
-  from Odin's `go.sum` at the start of this task. A new module, or a new version of one, fails the build.
+  version changed. Grading builds `ygg` with Go 1.26.12 and no network, with `GOPROXY=off`, `GOWORK=off` and a
+  module cache filled from Odin's `go.sum` at the start of this task. A new module, or a new version of one, fails
+  the build.
 - **Odin only.** The code change is in the module `github.com/ouroboric-dev/odin` alone. Odin takes `gungnir` and its
-  other `ouroboric-dev` modules from the module proxy at the versions its `go.mod` pins, so a change to them cannot
-  reach the build.
+  other `ouroboric-dev` modules from the module cache at the versions its `go.mod` pins. Grading builds with
+  `GOWORK=off`, so no workspace file brings in a local copy, and a change to those modules cannot reach the build.
 - **Nothing new in a run.** The change adds no field to `run.json` and no file to a run folder.
 
 ## 5. Out of scope
@@ -207,3 +215,7 @@ The guards stay as today, on every route:
 Grading builds the package `github.com/ouroboric-dev/odin/cmd/ygg` and finds Odin by that module path, not by a
 folder. Tests write a project with run folders and pack folders, start `ygg graph` in a folder of their choice, read
 the address from standard output, and ask the routes of §2.6. Each test then stops the command with SIGINT.
+
+Grading has `git` on PATH: Odin asks git whether a pack folder is in a work tree before it hashes it, even for a
+folder outside git. A test's pack and run fixtures sit outside any git work tree, unless the test means to commit a
+pack.
