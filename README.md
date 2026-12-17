@@ -27,6 +27,14 @@ factories or into model training data. When a suite is retired, it is published 
 `scripts/check-task.sh <task-dir>` checks the brief hash, the `task.toml` keys, the weights and, when
 there is a sample suite, its manifest. `bash scripts/check-task.test.sh` tests the check.
 
+## Experiment records
+
+`results/<id>/` holds one experiment of the factory's loops: its spec, cells, weights, report, diagnostics and
+retrospectives. `loop-tasks/<task>/<version>/` holds the frozen tasks they ran on. The rules are in
+`results/METHOD.md`. Both folders only gain new files: a record is written once by the umbrella's
+`scripts/experiment-record.py` and never changed. `scripts/check-results.sh` checks them (set `EXPERIMENT_RECORD` to that
+script); `bash scripts/check-results.test.sh` tests the check.
+
 ## Mímir's well
 
 In the myth, wisdom is hidden in Mímir's well. Here, `mimir` is the benchmarks the factory is measured against.
