@@ -1,0 +1,114 @@
+{
+ "clear_share": {
+  "iq3-100k": {
+   "clear": 5,
+   "share": 0.625,
+   "with_data": 8
+  },
+  "iq3-256k": {
+   "clear": 4,
+   "share": 0.5,
+   "with_data": 8
+  },
+  "iq3-512k": {
+   "clear": 7,
+   "share": 0.875,
+   "with_data": 8
+  }
+ },
+ "confounding": {
+  "iq3-100k": {
+   "confounded": false,
+   "layers": [
+    "weights"
+   ]
+  },
+  "iq3-256k": {
+   "confounded": true,
+   "layers": [
+    "engine",
+    "weights"
+   ]
+  },
+  "iq3-512k": {
+   "confounded": true,
+   "layers": [
+    "engine",
+    "weights"
+   ]
+  }
+ },
+ "gate_saturation": {
+  "passed": 4,
+  "saturated": true,
+  "state": "all pass",
+  "valid_cells": 4
+ },
+ "judge_overlap": {
+  "judge": null,
+  "overlap": false
+ },
+ "noise_floor": {
+  "available": false,
+  "cells": 1,
+  "kpis": {},
+  "why": "needs 4 or more passing baseline cells, it has 1"
+ },
+ "order_effects": {
+  "available": true,
+  "flagged": true,
+  "load_effect": null,
+  "position_r": {
+   "active_time_min": 0.824394055311492
+  },
+  "why": ""
+ },
+ "power": {
+  "available": false,
+  "min_detectable_relative": {},
+  "n_arm": {
+   "iq3-100k": 1,
+   "iq3-256k": 1,
+   "iq3-512k": 1
+  },
+  "n_baseline": 1,
+  "why": "needs 4 or more passing baseline cells, it has 1"
+ },
+ "tooling_health": {
+  "failed_cells": 0,
+  "invalid_cells": 0,
+  "invalid_reruns": 0,
+  "reused_cells": 0
+ },
+ "weight_dominance": {
+  "by_weights": {
+   "weights": {
+    "iq3-100k": {
+     "dominated": true,
+     "score": 0.18961107976499175,
+     "share": 0.6239328239990687,
+     "top": "active_time_min"
+    },
+    "iq3-256k": {
+     "dominated": true,
+     "score": 0.16413407559814708,
+     "share": 1.0,
+     "top": "active_time_min"
+    },
+    "iq3-512k": {
+     "dominated": false,
+     "score": -4.902949947901218,
+     "share": 0.3455316649952168,
+     "top": "active_time_min"
+    }
+   }
+  },
+  "ranking": {
+   "weights": [
+    "iq3-100k",
+    "iq3-256k",
+    "iq3-512k"
+   ]
+  }
+ }
+}
