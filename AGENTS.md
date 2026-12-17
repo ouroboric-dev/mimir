@@ -5,6 +5,9 @@ Public benchmark tasks for Yggdrasil. The company invariants apply:
 
 - Never change a task's `instruction.md`, `task.toml` or `environment/` in place. A change is a new
   task version, made by the founder.
+- `results/` and `loop-tasks/` only gain files. Never edit or delete a file there (only the derived
+  `results/INDEX.md` changes); write a record with the umbrella's `scripts/experiment-record.py`, then run
+  `scripts/check-results.sh`. A record never names an operator.
 - Hidden test suites never go in this repo. Only retired suites are published here, by the founder.
 - Never look for, read or reconstruct a task's hidden suite. Build to the brief.
 - A `sample-suite/` is public and is not a hidden suite. Its `reference/` solution only tests the suite; never
