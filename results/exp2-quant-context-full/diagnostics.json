@@ -1,0 +1,183 @@
+{
+ "clear_share": {
+  "baseline-iq4nl": {
+   "clear": 0,
+   "share": 0.0,
+   "with_data": 10
+  },
+  "iq3-100k": {
+   "clear": 0,
+   "share": 0.0,
+   "with_data": 9
+  },
+  "iq3-256k": {
+   "clear": 2,
+   "share": 0.2,
+   "with_data": 10
+  },
+  "iq3-512k": {
+   "clear": 1,
+   "share": 0.1,
+   "with_data": 10
+  }
+ },
+ "confounding": {
+  "baseline-iq4nl": {
+   "confounded": false,
+   "layers": [
+    "weights"
+   ]
+  },
+  "iq3-100k": {
+   "confounded": false,
+   "layers": [
+    "weights"
+   ]
+  },
+  "iq3-256k": {
+   "confounded": true,
+   "layers": [
+    "engine",
+    "weights"
+   ]
+  },
+  "iq3-512k": {
+   "confounded": true,
+   "layers": [
+    "engine",
+    "weights"
+   ]
+  }
+ },
+ "gate_saturation": {
+  "passed": 18,
+  "saturated": true,
+  "state": "all pass",
+  "valid_cells": 18
+ },
+ "judge_overlap": {
+  "judge": null,
+  "overlap": false
+ },
+ "noise_floor": {
+  "available": true,
+  "cells": 6,
+  "kpis": {
+   "active_time_min": {
+    "half_diff_rel": 0.28355615391221173,
+    "range_rel": 1.3224323198073862
+   },
+   "attempts": {
+    "half_diff_rel": 0.5,
+    "range_rel": 1.0
+   },
+   "compactions": {
+    "half_diff_rel": 0.0,
+    "range_rel": 1.0
+   },
+   "cost_usd": {
+    "half_diff_rel": 0.4669451948068716,
+    "range_rel": 0.7327951435613762
+   },
+   "findings_per_attempt": {
+    "half_diff_rel": 0.33333333333333337,
+    "range_rel": 1.0666666666666669
+   },
+   "harness_repairs": {
+    "half_diff_rel": 2.0,
+    "range_rel": 2.0
+   },
+   "tokens_in": {
+    "half_diff_rel": 0.33232424450187226,
+    "range_rel": 0.6209728741451752
+   },
+   "tokens_out": {
+    "half_diff_rel": 0.29759834869038876,
+    "range_rel": 0.9185967587470131
+   },
+   "turns": {
+    "half_diff_rel": 0.23880597014925373,
+    "range_rel": 0.945273631840796
+   }
+  },
+  "why": ""
+ },
+ "order_effects": {
+  "available": true,
+  "flagged": false,
+  "load_effect": {
+   "after_load_mean": 18.919723958333332,
+   "no_load_mean": 24.02335833333333
+  },
+  "position_r": {
+   "active_time_min": -0.03959661785708706
+  },
+  "why": ""
+ },
+ "power": {
+  "available": true,
+  "min_detectable_relative": {
+   "active_time_min": 1.3224323198073862,
+   "attempts": 1.0,
+   "compactions": 1.0,
+   "cost_usd": 0.7327951435613762,
+   "findings_per_attempt": 1.0666666666666669,
+   "harness_repairs": 2.0,
+   "tokens_in": 0.6209728741451752,
+   "tokens_out": 0.9185967587470131,
+   "turns": 0.945273631840796
+  },
+  "n_arm": {
+   "baseline-iq4nl": 3,
+   "iq3-100k": 3,
+   "iq3-256k": 3,
+   "iq3-512k": 3
+  },
+  "n_baseline": 6,
+  "why": ""
+ },
+ "tooling_health": {
+  "failed_cells": 0,
+  "invalid_cells": 0,
+  "invalid_reruns": 0,
+  "reused_cells": 0
+ },
+ "weight_dominance": {
+  "by_weights": {
+   "weights": {
+    "baseline-iq4nl": {
+     "dominated": false,
+     "score": 0.0,
+     "share": null,
+     "top": null
+    },
+    "iq3-100k": {
+     "dominated": false,
+     "score": 0.0,
+     "share": null,
+     "top": null
+    },
+    "iq3-256k": {
+     "dominated": true,
+     "score": 1.0986122886681098,
+     "share": 1.0,
+     "top": "compactions"
+    },
+    "iq3-512k": {
+     "dominated": true,
+     "score": 1.0986122886681098,
+     "share": 1.0,
+     "top": "compactions"
+    }
+   }
+  },
+  "ranking": {
+   "weights": [
+    "iq3-256k",
+    "iq3-512k",
+    "baseline-iq4nl",
+    "iq3-100k"
+   ]
+  }
+ }
+}
