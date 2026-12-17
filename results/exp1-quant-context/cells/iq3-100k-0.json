@@ -1,0 +1,36 @@
+{
+ "arm": "iq3-100k",
+ "class": "pass",
+ "comparability_sha256": "59df183833d0a8382f20130221589818bcd5c081b6be696d97413d65070b8d23",
+ "experiment": "exp1-quant-context",
+ "kpis": {
+  "active_time_min": 7.4665,
+  "attempts": 1,
+  "compactions": null,
+  "cost_usd": 0.3994274400000001,
+  "findings_open_at_landing": 1,
+  "findings_per_attempt": 1.0,
+  "first_pass": 1.0,
+  "harness_repairs": 0,
+  "tokens_in": 64729,
+  "tokens_out": 37885,
+  "turns": 31
+ },
+ "layer_hashes": {
+  "engine": "cdfcd98280caf9913eed2d64745d6904c1609988e34d181a8307a8cc6a5ae198",
+  "harness": "05f3c95f1078a6ed5aefdae770814da027bcebb04e66bc376ac71d12c09f5044",
+  "reasoning": "8f612858b9afa6f5335d36110bae1d040c3ae3886401fcb8660d60b9255e55e5",
+  "weights": "febe046274e6a45fd6a33cec07eddcef034de51071b7ff05dfe7601b82f80ab5"
+ },
+ "ledger_sha256": "f205272e53e18f8f26435ee079875588ce2cdeb203d41cd069674c1eb84fbd52",
+ "load_s": 0.5260579250170849,
+ "position": 0,
+ "reason": "",
+ "repeat": 0,
+ "run_id": "20261217-035345-75cd4a",
+ "schema": "ygg.experiment-cell/v1",
+ "spec_sha256": "c157dc5bf71ace2b8f0c54cddbff6cda491b899701ed02af517c67c4495a8f82",
+ "task_id": "slotbook-T001",
+ "upstream_ms": 130161,
+ "ygg_build": "e4915901a00ded47"
+}
