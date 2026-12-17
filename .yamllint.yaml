@@ -5,3 +5,6 @@ rules:
   document-start: disable
   truthy:
     check-keys: false
+# A record is never rewritten, and the spec of this one was registered with a comment of 124 characters.
+ignore: |
+  results/exp2-quant-context-full/experiment.yaml
