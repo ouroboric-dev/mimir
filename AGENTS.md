@@ -13,6 +13,8 @@ Public benchmark tasks for Yggdrasil. The company invariants apply:
 - A `sample-suite/` is public and is not a hidden suite. Its `reference/` solution only tests the suite; never
   use it to build a task. Run `scripts/check-task.sh <task-dir>` after any change to a task folder.
 - Check a brief's SHA-256 against the table in `README.md` before running a task.
+- Tasks: work starts with a tracker item. The lifecycle is in the umbrella's `docs/2-engineering/task-tracker.md`;
+  file and claim items with the `write-task` skill, through `scripts/beads.sh`.
 
 ## Standards
 
